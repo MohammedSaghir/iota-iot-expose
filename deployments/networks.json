@@ -1,0 +1,20 @@
+{
+  "iota": {
+    "name": "IOTA EVM Testnet",
+    "chainId": 1076,
+    "rpc": "https://json-rpc.evm.testnet.iota.cafe",
+    "explorer": "https://explorer.evm.testnet.iota.cafe",
+    "symbol": "IOTA",
+    "address": "0xdAEd5C8DA5882A2Ba6D485B63941369301A52209",
+    "startBlock": 152657,
+    "deploymentHash": "0x6454b37b22117488dcdee28800f5d3ee31ec62424d6228078704513f1548d12a"
+  },
+  "local": {
+    "name": "Réseau EVM local",
+    "chainId": 31337,
+    "rpc": "http://127.0.0.1:8545",
+    "symbol": "ETH",
+    "address": "",
+    "startBlock": 0
+  }
+}

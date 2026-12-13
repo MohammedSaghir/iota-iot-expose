@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Registre IoT · IOTA EVM</title>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="./"><span class="mark" aria-hidden="true">◎</span> Registre IoT</a>
+      <div class="connection">
+        <label for="network" class="sr-only">Réseau</label><select id="network"></select>
+        <button type="button" id="connect">Connecter MetaMask</button>
+        <label for="local-account" id="local-label" hidden>Compte local <select id="local-account"></select></label>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <h1>Gestion des capteurs IoT</h1>
+    <p class="intro">Registre de températures pour une chambre froide. Seuil d’alerte à <strong>8,00 °C</strong>.</p>
+    <p class="network-info"><span id="chain-info"></span> <span id="contract-info"></span> <span id="signer-info"></span></p>
+    <p id="status" class="status" role="status" hidden></p>
+    <div class="layout">
+      <section class="panel" aria-labelledby="devices-title">
+        <div class="section-heading"><h2 id="devices-title">Objets enregistrés</h2><button id="refresh" class="secondary" type="button">Actualiser</button></div>
+        <div id="devices"></div>
+        <button type="button" id="more-devices" class="secondary" hidden>Voir les objets précédents</button>
+        <hr>
+        <h2>Inscrire un capteur</h2>
+        <form id="register-form">
+          <label for="serial">Numéro de série</label><input id="serial" placeholder="CF-01" maxlength="24" required>
+          <label for="label">Nom de l’objet</label><input id="label" placeholder="Chambre froide A" maxlength="64" required>
+          <label for="reporter">Adresse de publication</label><input id="reporter" placeholder="0x…" maxlength="42" required spellcheck="false">
+          <button id="register" type="submit">Inscrire le capteur</button>
+        </form>
+      </section>
+      <section class="panel details" aria-labelledby="detail-title">
+        <div class="section-heading"><h2 id="detail-title">Relevés</h2><span id="device-tag" class="badge" hidden></span></div>
+        <p id="device-empty">Sélectionnez un objet pour consulter ses relevés.</p>
+        <div id="device-detail" hidden>
+          <dl id="device-meta"></dl>
+          <form id="reading-form" class="inline-form">
+            <div><label for="temperature">Température simulée (°C)</label><input id="temperature" inputmode="decimal" placeholder="4,50" maxlength="7" required></div>
+            <button type="submit" id="record">Publier le relevé</button>
+          </form>
+          <div id="owner-actions" hidden>
+            <button id="toggle-active" type="button" class="secondary"></button>
+            <form id="reporter-form" class="inline-form">
+              <div><label for="new-reporter">Nouvelle adresse de publication</label><input id="new-reporter" maxlength="42" placeholder="0x…" required spellcheck="false"></div>
+              <button type="submit" class="secondary">Modifier l’adresse</button>
+            </form>
+          </div>
+          <div id="history"></div>
+          <button type="button" id="more-readings" class="secondary" hidden>Voir les relevés précédents</button>
+        </div>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

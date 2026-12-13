@@ -1,0 +1,32 @@
+{
+  "name": "iota-iot-expose",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "compile": "node scripts/compile.mjs",
+    "node": "ganache --server.host 127.0.0.1 --server.port 8545 --chain.chainId 31337 --wallet.deterministic --logging.quiet",
+    "deploy": "node scripts/workshop.mjs deploy",
+    "demo": "node scripts/workshop.mjs demo",
+    "test": "node scripts/local-test.mjs"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "dependencies": {
+    "ethers": "6.17.0"
+  },
+  "devDependencies": {
+    "ganache": "7.9.2",
+    "solc": "0.8.20",
+    "vite": "7.3.8"
+  },
+  "overrides": {
+    "vite": {
+      "postcss": "8.5.34"
+    }
+  }
+}
